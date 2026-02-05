@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kino/theme/app_colors.dart';
 import 'package:kino/theme/app_text_style.dart';
 
 class AuthScreen extends StatelessWidget {
@@ -7,50 +8,26 @@ class AuthScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const SizedBox(height: 24,),
-              Text('Welcome!',
+      body: Stack(
+        children: [
+          Positioned.fill(
+            child: Image.asset('assets/images/anime_bg.jpg',
+            fit: BoxFit.cover,)
+          ),
+          Positioned.fill(
+            child: Container(
+            color: const Color.fromARGB(255, 8, 17, 47).withValues(alpha: 0.8),
+            )
+          ),
+          SafeArea(
+            child: Center(
+              child: Text(
+                'Welcome to Kino',
                 style: AppTextStyle.headline,
               ),
-              const SizedBox(height: 10,),
-              Text('Sign in to continue to Kino',
-                style: AppTextStyle.bodySecondary,  
-              ),
-              const SizedBox(
-                height: 45,
-              ),
-              const TextField(
-                decoration: InputDecoration(
-                  hintText: 'Email',
-                ),
-              ),
-              const SizedBox(height: 16,),
-              const TextField(
-                obscureText: true,
-                decoration: InputDecoration(
-                  hintText: 'Password',
-                ),
-              ),
-              const Spacer(),
-              ElevatedButton(
-                onPressed: () {
-
-                }, 
-                child: const Padding(
-                  padding: EdgeInsets.symmetric(
-                    vertical: 16,
-                  ),
-                  child: Text('CONTINUE'),
-                ),
-              )
-            ],
-          ),
-        )
+            )
+          )
+        ],
       ),
     );
   }
