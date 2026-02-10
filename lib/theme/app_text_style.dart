@@ -24,7 +24,7 @@ class AppTextStyle {
 
   static const TextStyle bodySecondary = TextStyle(
     fontWeight: FontWeight.w500,
-    fontSize: 16,
+    fontSize: 18,
     color: Colors.white70,
   );
 
@@ -45,7 +45,7 @@ class AppTextStyle {
 
   static const TextStyle labels = TextStyle(
     fontWeight: FontWeight.normal,
-    fontSize: 12,
+    fontSize: 14,
     color: AppColors.textMuted,
   );
 

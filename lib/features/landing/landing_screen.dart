@@ -71,7 +71,7 @@ class _LandingScreenState extends State<LandingScreen>
                     const SizedBox(
                       height: 40,
                     ),
-                    Text('K I N O', style: AppTextStyle.appTitle),
+                    Text('K   I   N   O', style: AppTextStyle.appTitle),
 
                     const SizedBox(height: 12),
 
@@ -85,7 +85,7 @@ class _LandingScreenState extends State<LandingScreen>
 
                     GestureDetector(
                       onTap: () {
-                        Navigator.pushNamed(context, AllRoutes.auth);
+                        Navigator.pushNamed(context, AllRoutes.login);
                       },
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(20),
@@ -98,7 +98,7 @@ class _LandingScreenState extends State<LandingScreen>
                               splashColor: Colors.white.withValues(alpha: 0.25),
                               highlightColor: Colors.white.withValues(alpha: 0.12),
                               onTap: () {
-                                Navigator.pushNamed(context, AllRoutes.auth);
+                                Navigator.pushNamed(context, AllRoutes.login);
                               },
                               child: Container(
                                 width: 200,

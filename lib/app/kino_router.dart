@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:kino/features/auth/auth_screen.dart';
+import 'package:kino/features/auth/login_screen.dart';
+
 import 'package:kino/features/landing/landing_screen.dart';
 
 class AllRoutes {
   static const String landing = '/landing';
-  static const String auth = '/auth';
+  static const String login = '/login';
+  static const String register = '/register';
 }
 
 class KinoRouter {
@@ -16,10 +18,10 @@ class KinoRouter {
             return const LandingScreen();
           },
         );
-      case AllRoutes.auth:
+      case AllRoutes.login:
         return MaterialPageRoute(
           builder: (b) {
-            return const AuthScreen();
+            return const LoginScreen();
           },
         );
       default:
