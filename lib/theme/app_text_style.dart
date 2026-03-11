@@ -3,9 +3,9 @@ import 'app_colors.dart';
 
 class AppTextStyle {
   static const TextStyle appTitle = TextStyle(
-    fontWeight: FontWeight.bold,
-    fontSize: 32,
-    letterSpacing: -0.5,
+    fontWeight: FontWeight.w600,
+    fontSize: 36,
+    letterSpacing: 6,
     color: AppColors.textPrimary,
   );
   
@@ -23,14 +23,29 @@ class AppTextStyle {
   );
 
   static const TextStyle bodySecondary = TextStyle(
-    fontWeight: FontWeight.normal,
-    fontSize: 14,
-    color: AppColors.textSecondary,
+    fontWeight: FontWeight.w500,
+    fontSize: 18,
+    color: Colors.white70,
   );
+
+  static const TextStyle startButton = TextStyle(
+    fontSize: 16,
+    fontWeight: FontWeight.w400,
+    letterSpacing: 4,
+    color: Colors.white,
+  );
+
+    static const TextStyle tapToBegin = TextStyle(
+    fontSize: 20,
+    fontWeight: FontWeight.w500,
+    letterSpacing: 3,
+    color: Colors.white60,
+  );
+
 
   static const TextStyle labels = TextStyle(
     fontWeight: FontWeight.normal,
-    fontSize: 12,
+    fontSize: 14,
     color: AppColors.textMuted,
   );
 
