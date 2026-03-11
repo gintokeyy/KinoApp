@@ -2,12 +2,29 @@ import 'package:flutter/material.dart';
 import 'package:kino/common/buttons/primarybutton.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-class LoginScreen extends StatelessWidget {
+class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
-  Future<void> _openAniListSignup() async {
+  @override
+  State<LoginScreen> createState() => _LoginScreenState();
+}
+
+class _LoginScreenState extends State<LoginScreen> {
+  bool isLoading = false;
+  Future<void> aniListSignup() async {
     final uri = Uri.parse('https://anilist.co/signup');
     await launchUrl(uri, mode: LaunchMode.externalApplication);
+  }
+
+  Future<void> loggingIn() async {
+    if (isLoading) return;
+    setState(() {
+      isLoading = true;
+    });
+    await Future.delayed(Duration(seconds: 2));
+    setState(() {
+      isLoading = false;
+    });
   }
 
   @override
@@ -16,15 +33,12 @@ class LoginScreen extends StatelessWidget {
       body: Stack(
         children: [
           Positioned.fill(
-            child: Image.asset(
-              'assets/images/anime_bg.jpg',
-              fit: BoxFit.cover,
-            ),
+            child: Image.asset('assets/images/anime_bg.jpg', fit: BoxFit.cover),
           ),
 
           Positioned.fill(
             child: Container(
-              color: const Color.fromARGB(255, 22, 55, 90).withValues(alpha: 0.9),
+              color: const Color.fromARGB(255, 9, 27, 45).withValues(alpha: 0.9),
             ),
           ),
 
@@ -55,21 +69,24 @@ class LoginScreen extends StatelessWidget {
                   const Spacer(),
 
                   PrimaryButton(
-                    text: 'Continue with AniList',
-                    onPressed: () {
-                    },
+                    text: isLoading ? '' : 'Continue with Anilist',
+                    onPressed: isLoading ? () {} : loggingIn,
+                    child: isLoading ? const SizedBox(
+                      height: 25,
+                      width: 25,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                      ),
+                    ) : null,
                   ),
 
                   const SizedBox(height: 24),
 
                   GestureDetector(
-                    onTap: _openAniListSignup,
+                    onTap: aniListSignup,
                     child: const Text(
                       "Don’t have an AniList account? Sign up",
-                      style: TextStyle(
-                        fontSize: 15,
-                        color: Colors.white,
-                      ),
+                      style: TextStyle(fontSize: 15, color: Colors.white),
                     ),
                   ),
 
