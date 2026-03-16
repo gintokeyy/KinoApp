@@ -23,7 +23,7 @@ class AppTheme {
         bodyMedium: AppTextStyle.bodySecondary,
         labelSmall: AppTextStyle.labels,
       ),
-      colorScheme: ColorScheme.dark(
+      colorScheme: const ColorScheme.dark(
         primary: AppColors.primaryBlue, 
         error: AppColors.error, 
         secondary: AppColors.surface,
