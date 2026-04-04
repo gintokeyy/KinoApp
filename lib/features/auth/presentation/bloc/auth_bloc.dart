@@ -1,11 +1,11 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:url_launcher/url_launcher.dart';
-import '../domain/use_cases/callback.dart';
-import '../domain/use_cases/checkauth.dart';
-import '../domain/use_cases/getauth_url.dart';
-import '../domain/use_cases/logout.dart';
-import '../presentation/bloc/auth_event.dart';
-import '../presentation/bloc/auth_state.dart';
+import '../../domain/use_cases/callback.dart';
+import '../../domain/use_cases/checkauth.dart';
+import '../../domain/use_cases/getauth_url.dart';
+import '../../domain/use_cases/logout.dart';
+import 'auth_event.dart';
+import 'auth_state.dart';
 
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
   final GetAuthUrl getAuthUrl;
@@ -19,13 +19,13 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       required this.checkAuthUserCase,
       required this.logout})
       : super(const AuthInitial()) {
-    on<AuthCheckRequested>(_onCheckRequested);
-    on<AuthLoginRequested>(_onLoginRequested);
-    on<AuthCallback>(_onCallbackReceived);
-    on<AuthLogoutRequested>(_onLogoutRequested);
+    on<AuthCheckRequested>(onCheckRequested);
+    on<AuthLoginRequested>(onLoginRequested);
+    on<AuthCallback>(onCallbackReceived);
+    on<AuthLogoutRequested>(onLogoutRequested);
   }
 
-  Future<void> _onCheckRequested(
+  Future<void> onCheckRequested(
     AuthCheckRequested event,
     Emitter<AuthState> emit,
   ) async {
@@ -39,7 +39,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     );
   }
 
-  Future<void> _onLoginRequested(
+  Future<void> onLoginRequested(
     AuthLoginRequested event,
     Emitter<AuthState> emit,
   ) async {
@@ -48,11 +48,11 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     if (await canLaunchUrl(uri)) {
       await launchUrl(uri, mode: LaunchMode.externalApplication);
     } else {
-      emit( AuthError(message: 'Could not open AniList login page.'));
+      emit( const AuthError(message: 'Could not open AniList login page.'));
     }
   }
 
-  Future<void> _onCallbackReceived(
+  Future<void> onCallbackReceived(
     AuthCallback event,
     Emitter<AuthState> emit,
   ) async {
@@ -64,7 +64,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     );
   }
 
-  Future<void> _onLogoutRequested(
+  Future<void> onLogoutRequested(
     AuthLogoutRequested event,
     Emitter<AuthState> emit,
   ) async {

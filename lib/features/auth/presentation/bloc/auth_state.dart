@@ -29,8 +29,13 @@ class AuthAuthenticated extends AuthState {
 }
 
 class AuthUnauthenticated extends AuthState {
-  final AuthToken message;
-  const AuthUnauthenticated(this.message);
+  const AuthUnauthenticated();
+}
+
+class AuthError extends AuthState {
+  final String message;
+
+  const AuthError({required this.message});
 
   @override
   List<Object> get props {

@@ -5,7 +5,7 @@ import '../../../../core/errors/exceptions.dart';
 import '../../../../core/errors/failures.dart';
 import '../../../../core/security/secure_storage.dart';
 import '../../domain/entities/auth_token.dart';
-import '../../data/models/authtokenmodel.dart';
+import '../models/authtokenmodel.dart';
 
 class AuthController implements AuthRepo {
   final RemoteDataSource remoteDataSource;
